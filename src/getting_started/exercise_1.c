@@ -45,7 +45,7 @@ int main() {
 
   unsigned int vertexShader = glCreateShader(GL_VERTEX_SHADER);
 
-  char* vertexShaderSource = read_file(SHADER_DIR "/shaders/getting_started/exercise_1.vert");
+  char* vertexShaderSource = read_file(SHADER_DIR "/shaders/common/shader_1.vert");
   if (vertexShaderSource == NULL) {
     printf("Could not open vertex shader\n");
     glfwTerminate();
@@ -70,7 +70,7 @@ int main() {
 
   unsigned int fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
-  char* fragmentShaderSource = read_file(SHADER_DIR "/shaders/getting_started/exercise_1.frag");
+  char* fragmentShaderSource = read_file(SHADER_DIR "/shaders/common/shader_1.frag");
   if (fragmentShaderSource == NULL) {
     printf("Could not open fragment shader");
     glfwTerminate();
