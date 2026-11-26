@@ -86,7 +86,7 @@ Adding a new `exercise_N.c` file is enough for CMake to pick it up on the next b
 
 | Chapter | Topic | Status |
 |---|---|---|
-| Getting started | Hello Window, Hello Triangle, Shaders, Textures, Transformations, Coordinate Systems, Camera | In progress |
+| Getting started | Hello Window, Hello Triangle, Shaders, Textures, Transformations, Coordinate Systems, Camera | Completed |
 | Lighting | Colors, Basic Lighting, Materials, Lighting Maps, Light Casters, Multiple Lights | Not started |
 | Model loading | Mesh, Model | Not started |
 | Advanced OpenGL | Depth and stencil testing, Blending, Face culling, Framebuffers, Cubemaps, Advanced data and GLSL, Geometry shaders, Instancing, Anti-aliasing | Not started |
