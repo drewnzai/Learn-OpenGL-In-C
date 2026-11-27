@@ -1,8 +1,8 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <shader/shader.h>
 #include <stdio.h>
 #include <string.h>
-#include <shader/shader.h>
 
 #define true 1
 #define false 0
@@ -35,9 +35,11 @@ int main() {
   }
 
   Shader shader;
-  strncpy(shader.vertexPath, SHADER_DIR "/shaders/shaders/shader_2.vert", SHADER_LEN);
-  strncpy(shader.fragmentPath, SHADER_DIR "/shaders/shaders/shader_1.frag", SHADER_LEN);
-  
+  strncpy(shader.vertexPath, PROJECT_ROOT "/shaders/shaders/shader_2.vert",
+          SHADER_LEN);
+  strncpy(shader.fragmentPath, PROJECT_ROOT "/shaders/shaders/shader_1.frag",
+          SHADER_LEN);
+
   shader_init(&shader);
 
   unsigned int VBO, VAO;

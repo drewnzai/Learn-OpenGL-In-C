@@ -25,7 +25,7 @@ foreach(source IN LISTS EXERCISE_SOURCES)
   add_executable(${target} ${source})
   target_link_libraries(${target} PRIVATE glad glfw shader ${CMAKE_DL_LIBS})
 
-  target_compile_definitions(${target} PRIVATE SHADER_DIR="${CMAKE_SOURCE_DIR}")
+  target_compile_definitions(${target} PRIVATE PROJECT_ROOT="${CMAKE_SOURCE_DIR}")
 
   set_target_properties(${target} PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}

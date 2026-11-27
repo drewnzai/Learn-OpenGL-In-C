@@ -6,18 +6,16 @@
 #define true 1
 #define false 0
 
-float first_triangle[] = {
-    // first triangle
-    -0.9f, -0.5f, 0.0f,  // left
-    -0.0f, -0.5f, 0.0f,  // right
-    -0.45f, 0.5f, 0.0f
-  }; // top
-  
-  float second_triangle[] = {
+float first_triangle[] = {                       // first triangle
+                          -0.9f,  -0.5f, 0.0f,   // left
+                          -0.0f,  -0.5f, 0.0f,   // right
+                          -0.45f, 0.5f,  0.0f};  // top
+
+float second_triangle[] = {
     // second triangle
-    0.0f, -0.5f, 0.0f,   // left
-    0.9f, -0.5f, 0.0f,   // right
-    0.45f, 0.5f, 0.0f    // top
+    0.0f,  -0.5f, 0.0f,  // left
+    0.9f,  -0.5f, 0.0f,  // right
+    0.45f, 0.5f,  0.0f   // top
 };
 
 char* read_file(const char*);
@@ -48,7 +46,8 @@ int main() {
 
   unsigned int vertexShader = glCreateShader(GL_VERTEX_SHADER);
 
-  char* vertexShaderSource = read_file(SHADER_DIR "/shaders/common/shader_1.vert");
+  char* vertexShaderSource =
+      read_file(PROJECT_ROOT "/shaders/common/shader_1.vert");
   if (vertexShaderSource == NULL) {
     printf("Could not open vertex shader\n");
     glfwTerminate();
@@ -73,7 +72,8 @@ int main() {
 
   unsigned int fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
-  char* fragmentShaderSource = read_file(SHADER_DIR "/shaders/common/shader_1.frag");
+  char* fragmentShaderSource =
+      read_file(PROJECT_ROOT "/shaders/common/shader_1.frag");
   if (fragmentShaderSource == NULL) {
     printf("Could not open fragment shader");
     glfwTerminate();
@@ -117,13 +117,15 @@ int main() {
 
   glBindVertexArray(VAO[0]);
   glBindBuffer(GL_ARRAY_BUFFER, VBO[0]);
-  glBufferData(GL_ARRAY_BUFFER, sizeof(first_triangle), first_triangle, GL_STATIC_DRAW);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(first_triangle), first_triangle,
+               GL_STATIC_DRAW);
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
   glEnableVertexAttribArray(0);
 
   glBindVertexArray(VAO[1]);
   glBindBuffer(GL_ARRAY_BUFFER, VBO[1]);
-  glBufferData(GL_ARRAY_BUFFER, sizeof(second_triangle), second_triangle, GL_STATIC_DRAW);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(second_triangle), second_triangle,
+               GL_STATIC_DRAW);
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
   glEnableVertexAttribArray(0);
 
@@ -188,7 +190,7 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
 void processInput(GLFWwindow* window) {
   if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
     glfwSetWindowShouldClose(window, true);
-  }else if(glfwGetKey(window, GLFW_KEY_N) == GLFW_PRESS){
+  } else if (glfwGetKey(window, GLFW_KEY_N) == GLFW_PRESS) {
     glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
   }
 }

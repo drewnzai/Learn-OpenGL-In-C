@@ -49,7 +49,7 @@ Target names follow the pattern `<chapter>_exercise_<n>`.
 ./build/getting_started_exercise_1
 ```
 
-Programs read their shaders through the `SHADER_DIR` compile definition, which `CMakeLists.txt` sets to the project root. They therefore work from any directory.
+Programs read their shaders through the `PROJECT_ROOT` compile definition, which `CMakeLists.txt` sets to the project root. They therefore work from any directory.
 
 ## Project layout
 
@@ -84,15 +84,15 @@ Adding a new `exercise_N.c` file is enough for CMake to pick it up on the next b
 
 ## Exercises
 
-| Chapter | Topic | Status |
-|---|---|---|
-| Getting started | Hello Window, Hello Triangle, Shaders, Textures, Transformations, Coordinate Systems, Camera | In Progress |
-| Lighting | Colors, Basic Lighting, Materials, Lighting Maps, Light Casters, Multiple Lights | Not started |
-| Model loading | Mesh, Model | Not started |
-| Advanced OpenGL | Depth and stencil testing, Blending, Face culling, Framebuffers, Cubemaps, Advanced data and GLSL, Geometry shaders, Instancing, Anti-aliasing | Not started |
-| Advanced lighting | Advanced lighting, Gamma correction, Shadows, Normal mapping, Parallax mapping, HDR, Bloom, Deferred shading, SSAO | Not started |
-| PBR | Theory, lighting, IBL | Not started |
-| In practice | Debugging, Text rendering, Breakout | Not started |
+| Chapter           | Topic                                                                                                                                          | Status      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Getting started   | Hello Window, Hello Triangle, Shaders, Textures, Transformations, Coordinate Systems, Camera                                                   | In Progress |
+| Lighting          | Colors, Basic Lighting, Materials, Lighting Maps, Light Casters, Multiple Lights                                                               | Not started |
+| Model loading     | Mesh, Model                                                                                                                                    | Not started |
+| Advanced OpenGL   | Depth and stencil testing, Blending, Face culling, Framebuffers, Cubemaps, Advanced data and GLSL, Geometry shaders, Instancing, Anti-aliasing | Not started |
+| Advanced lighting | Advanced lighting, Gamma correction, Shadows, Normal mapping, Parallax mapping, HDR, Bloom, Deferred shading, SSAO                             | Not started |
+| PBR               | Theory, lighting, IBL                                                                                                                          | Not started |
+| In practice       | Debugging, Text rendering, Breakout                                                                                                            | Not started |
 
 Each solution is marked with a comment at the top of its exercise section, for example:
 
@@ -107,7 +107,7 @@ Each solution is marked with a comment at the top of its exercise section, for e
 
 ## Troubleshooting
 
-- **`Could not open ... .vert` or `.frag`:** Check that the shader exists under `shaders/<chapter>/` with the same name as the exercise. Then rerun `cmake -B build` so `SHADER_DIR` is set correctly.
+- **`Could not open ... .vert` or `.frag`:** Check that the shader exists under `shaders/<chapter>/` with the same name as the exercise. Then rerun `cmake -B build` so `PROJECT_ROOT` is set correctly.
 - **`#error OpenGL header already included`:** Include `<glad/glad.h>` before `<GLFW/glfw3.h>`, and define `GLFW_INCLUDE_NONE` before the GLFW include.
 - **Black window or crash on startup:** Call `gladLoadGLLoader` only after `glfwMakeContextCurrent`. Check driver support for OpenGL 3.3 with `glxinfo -B` on Linux.
 - **`find_package(glfw3)` fails:** Install the GLFW development package for your system (see Requirements).
