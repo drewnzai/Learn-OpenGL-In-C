@@ -8,7 +8,9 @@ set(CMAKE_C_EXTENSIONS ON)
 find_package(glfw3 3.3 REQUIRED)
 
 add_library(glad STATIC lib/glad/glad.c)
+add_library(shader STATIC lib/shader/shader.c)
 target_include_directories(glad PUBLIC lib)
+target_include_directories(shader PUBLIC lib)
 
 file(GLOB EXERCISE_SOURCES CONFIGURE_DEPENDS
      ${CMAKE_SOURCE_DIR}/src/*/exercise_*.c)
@@ -21,7 +23,7 @@ foreach(source IN LISTS EXERCISE_SOURCES)
   set(target "${chapter}_${exercise}")
 
   add_executable(${target} ${source})
-  target_link_libraries(${target} PRIVATE glad glfw ${CMAKE_DL_LIBS})
+  target_link_libraries(${target} PRIVATE glad glfw shader ${CMAKE_DL_LIBS})
 
   target_compile_definitions(${target} PRIVATE SHADER_DIR="${CMAKE_SOURCE_DIR}")
 
