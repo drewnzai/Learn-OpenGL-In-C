@@ -35,8 +35,8 @@ int main() {
   }
 
   Shader shader;
-  strncpy(shader.vertexPath, "vertex.shader", SHADER_LEN);
-  strncpy(shader.fragmentPath, "fragment.shader", SHADER_LEN);
+  strncpy(shader.vertexPath, SHADER_DIR "/shaders/shaders/shader_1.vert", SHADER_LEN);
+  strncpy(shader.fragmentPath, SHADER_DIR "/shaders/shaders/shader_1.frag", SHADER_LEN);
   
   shader_init(&shader);
 
