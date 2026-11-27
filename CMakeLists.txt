@@ -26,7 +26,7 @@ foreach(source IN LISTS EXERCISE_SOURCES)
   set(target "${chapter}_${exercise}")
 
   add_executable(${target} ${source})
-  target_link_libraries(${target} PRIVATE glad glfw shader stb ${CMAKE_DL_LIBS})
+  target_link_libraries(${target} PRIVATE glad glfw shader stb ${CMAKE_DL_LIBS} m)
 
   target_compile_definitions(${target} PRIVATE PROJECT_ROOT="${CMAKE_SOURCE_DIR}")
 
